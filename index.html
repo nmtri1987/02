@@ -510,6 +510,10 @@
         <div class="story-options" role="group" aria-label="Chọn chuyến đi">
           <button type="button" class="story-choice" data-story="school" aria-pressed="true">🎒 Đến trường · 5 phút</button>
           <button type="button" class="story-choice" data-story="mall" aria-pressed="false">🛍️ Đến AEON Mall · 30 phút</button>
+          <button type="button" class="story-choice" data-story="apartment" aria-pressed="false">🏢 Chung cư chị Sóc · 15 phút</button>
+          <button type="button" class="story-choice" data-story="bitexco" aria-pressed="false">🏙️ Tòa nhà Bitexco · 45 phút</button>
+          <button type="button" class="story-choice" data-story="banana" aria-pressed="false">🍌 Chỗ bán chuối · 10 phút</button>
+          <button type="button" class="story-choice" data-story="sandpark" aria-pressed="false">🏖️ Công viên cát nhỏ · 20 phút</button>
         </div>
         <div class="story-layout">
           <div class="story-scene" id="story-scene">
@@ -535,7 +539,7 @@
                 <rect x="132" y="143" width="25" height="27" rx="3" fill="#91c6c7" stroke="#fff" stroke-width="4"/>
                 <path d="M67 143 V170 M54 156 H83 M144 143 V170 M132 156 H157" stroke="#fff" stroke-width="2"/>
               </g>
-              <g id="school-building">
+              <g id="school-building" data-story-scene="school">
                 <rect x="585" y="102" width="137" height="111" rx="5" fill="#fff4dd"/>
                 <path d="M574 105 L653 65 L733 105Z" fill="#db9081"/>
                 <rect x="624" y="83" width="59" height="21" rx="6" fill="#fff9eb"/>
@@ -546,7 +550,7 @@
                 </g>
                 <path d="M696 64 V28 M696 29 h23 l-7 9 7 9 h-23" fill="#e98472" stroke="#b87765" stroke-width="2"/>
               </g>
-              <g id="mall-building" style="display:none">
+              <g id="mall-building" data-story-scene="mall" style="display:none">
                 <rect x="573" y="101" width="160" height="112" rx="7" fill="#f9edf1"/>
                 <rect x="568" y="95" width="170" height="18" rx="4" fill="#cb8a9e"/>
                 <rect x="600" y="116" width="105" height="26" rx="5" fill="#fff"/>
@@ -556,6 +560,46 @@
                 <rect x="584" y="153" width="28" height="37" rx="3" fill="#aad4d4"/>
                 <rect x="693" y="153" width="28" height="37" rx="3" fill="#aad4d4"/>
                 <path d="M582 214 h143" stroke="#b9768b" stroke-width="4"/>
+              </g>
+              <g data-story-scene="apartment" style="display:none">
+                <rect x="600" y="58" width="104" height="155" rx="6" fill="#f3d9b8"/>
+                <path d="M592 60 H712" stroke="#d08b75" stroke-width="9" stroke-linecap="round"/>
+                <g fill="#9ac8ca" stroke="#fff9ee" stroke-width="3">
+                  <rect x="611" y="76" width="23" height="21" rx="2"/><rect x="640" y="76" width="23" height="21" rx="2"/><rect x="669" y="76" width="23" height="21" rx="2"/>
+                  <rect x="611" y="108" width="23" height="21" rx="2"/><rect x="640" y="108" width="23" height="21" rx="2"/><rect x="669" y="108" width="23" height="21" rx="2"/>
+                  <rect x="611" y="140" width="23" height="21" rx="2"/><rect x="640" y="140" width="23" height="21" rx="2"/><rect x="669" y="140" width="23" height="21" rx="2"/>
+                </g>
+                <rect x="637" y="177" width="30" height="36" rx="3" fill="#8bb4ac"/>
+                <rect x="610" y="163" width="84" height="16" rx="5" fill="#fff9eb"/>
+                <text x="652" y="174" text-anchor="middle" fill="#a8665d" font-size="9" font-weight="800">CHỊ SÓC</text>
+              </g>
+              <g data-story-scene="bitexco" style="display:none">
+                <path d="M622 213 L628 70 Q629 35 652 18 Q675 35 676 70 L682 213Z" fill="#8abdc5" stroke="#6b9ea8" stroke-width="3"/>
+                <path d="M628 78 H676 M627 101 H677 M626 124 H678 M625 147 H679 M624 170 H680 M623 193 H681" stroke="#d9f2ef" stroke-width="3"/>
+                <path d="M633 113 Q695 104 708 119 Q699 127 630 128Z" fill="#e1efed" stroke="#6b9ea8" stroke-width="3"/>
+                <rect x="610" y="197" width="85" height="16" rx="5" fill="#fdf9ec"/>
+                <text x="652" y="208" text-anchor="middle" fill="#4d8190" font-size="10" font-weight="800">BITEXCO</text>
+              </g>
+              <g data-story-scene="banana" style="display:none">
+                <path d="M597 118 H710 L700 93 H607Z" fill="#e89575"/>
+                <path d="M603 118 V202 M704 118 V202" stroke="#b48560" stroke-width="6"/>
+                <rect x="597" y="163" width="113" height="39" rx="5" fill="#dcaa73"/>
+                <rect x="610" y="132" width="86" height="19" rx="5" fill="#fff9e9"/>
+                <text x="653" y="145" text-anchor="middle" fill="#947045" font-size="10" font-weight="800">CHUỐI</text>
+                <g fill="none" stroke="#f8d45f" stroke-width="7" stroke-linecap="round">
+                  <path d="M615 157 Q624 167 634 156"/><path d="M635 156 Q644 167 654 155"/><path d="M655 156 Q664 167 674 155"/><path d="M675 156 Q684 166 694 155"/>
+                </g>
+              </g>
+              <g data-story-scene="sandpark" style="display:none">
+                <ellipse cx="653" cy="210" rx="83" ry="15" fill="#f4da98"/>
+                <path d="M600 199 H701 L711 210 H590Z" fill="#e5b878"/>
+                <path d="M625 192 L625 146 H671 L671 192" fill="none" stroke="#da8e70" stroke-width="5"/>
+                <path d="M618 145 L648 122 L678 145Z" fill="#e9a47e"/>
+                <path d="M631 156 H663 M631 165 H663" stroke="#f7e3bb" stroke-width="3"/>
+                <path d="M672 163 L704 198 H685 L665 172" fill="#80bfc7" stroke="#69a2aa" stroke-width="3"/>
+                <path d="M606 197 l5 -14 h17 l5 14Z" fill="#e99284"/>
+                <path d="M614 182 q5 -9 11 0" fill="none" stroke="#e99284" stroke-width="3"/>
+                <circle cx="646" cy="201" r="6" fill="#8dc4a5"/>
               </g>
               <g fill="#73b98a"><circle cx="219" cy="161" r="24"/><circle cx="237" cy="154" r="21"/><rect x="225" y="173" width="8" height="37" fill="#ad8b69"/><circle cx="533" cy="172" r="20"/><circle cx="548" cy="164" r="19"/><rect x="537" y="177" width="7" height="33" fill="#ad8b69"/></g>
               <g id="girl-position" transform="translate(180 0)">
@@ -1169,7 +1213,11 @@
 
     const stories = {
       school: { minutes: 5, destination: "trường", icon: "🏫 Trường học", clothing: "đồng phục" },
-      mall: { minutes: 30, destination: "AEON Mall", icon: "🛍️ AEON Mall", clothing: "đồ thoải mái" }
+      mall: { minutes: 30, destination: "AEON Mall", icon: "🛍️ AEON Mall", clothing: "đồ thoải mái" },
+      apartment: { minutes: 15, destination: "chung cư chị Sóc", icon: "🏢 Chung cư chị Sóc", clothing: "đồ thoải mái" },
+      bitexco: { minutes: 45, destination: "tòa nhà Bitexco", icon: "🏙️ Tòa nhà Bitexco", clothing: "đồ thoải mái" },
+      banana: { minutes: 10, destination: "chỗ bán chuối", icon: "🍌 Chỗ bán chuối", clothing: "đồ thoải mái" },
+      sandpark: { minutes: 20, destination: "công viên cát nhỏ", icon: "🏖️ Công viên cát nhỏ", clothing: "đồ thoải mái" }
     };
     let storyKey = "school";
     let storyDirection = 1;
@@ -1182,8 +1230,9 @@
     function resetStory() {
       const story = stories[storyKey];
       const school = storyKey === "school";
-      $("school-building").style.display = school ? "" : "none";
-      $("mall-building").style.display = school ? "none" : "";
+      document.querySelectorAll("[data-story-scene]").forEach((scene) => {
+        scene.style.display = scene.dataset.storyScene === storyKey ? "" : "none";
+      });
       $("girl-uniform").style.display = school ? "" : "none";
       $("girl-casual").style.display = school ? "none" : "";
       $("story-destination").textContent = story.icon;
