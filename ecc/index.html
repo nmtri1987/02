@@ -1,1 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies | Fun Speaking Questions Game</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Wooden Sign Banner Effect matching the Mindmap Poster */
+        .wooden-banner {
+            background: linear-gradient(180deg, #f6ad55 0%, #ed8936 50%, #dd6b20 100%);
+            border: 5px solid #7b341e;
+            box-shadow: 0 8px 0 #7b341e, 0 14px 20px rgba(0, 0, 0, 0.18);
+            position: relative;
+        }
+
+        /* Cloud Badge for "My Hobbies" */
+        .hobby-cloud {
+            background: #ffffff;
+            border: 5px solid #38bdf8;
+            box-shadow: 0 6px 0 #0284c7, 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Bubbly 3D Interactive Buttons */
+        .btn-bubbly {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+            border-bottom-width: 6px;
+        }
+        .btn-bubbly:hover {
+            transform: translateY(-2px);
+        }
+        .btn-bubbly:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        /* Floating Cloud Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-7px) translateX(5px); }
+        }
+        .cloud-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .cloud-float-delayed {
+            animation: floatSlow 6.5s ease-in-out 1.5s infinite;
+        }
+
+        /* Speaker Pulse Ring */
+        @keyframes pulseRing {
+            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        .speaking-pulse {
+            animation: pulseRing 1.1s infinite;
+        }
+
+        /* Bounce & Shake Feedback */
+        @keyframes happyBounce {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.06) rotate(-1deg); }
+            60% { transform: scale(0.98) rotate(1deg); }
+        }
+        .animate-happy {
+            animation: happyBounce 0.5s ease;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.45s ease;
+        }
+
+        /* Confetti Overlay */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="pb-12 text-slate-800">
+
+    <!-- Confetti Celebration Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Decorative Floating Badges -->
+    <div class="fixed top-6 left-4 opacity-90 pointer-events-none hidden xl:block cloud-float z-0">
+        <div class="bg-white px-6 py-3 rounded-full border-4 border-pink-300 shadow-md text-center">
+            <span class="font-fredoka text-pink-500 font-bold text-lg block leading-tight">I love</span>
+            <span class="font-fredoka text-blue-700 font-bold text-xl block leading-tight">my hobbies! 🎨</span>
+        </div>
+    </div>
+
+    <div class="fixed top-6 right-4 opacity-90 pointer-events-none hidden xl:block cloud-float-delayed z-0">
+        <div class="bg-white px-6 py-3 rounded-full border-4 border-amber-300 shadow-md text-center">
+            <span class="font-fredoka text-emerald-600 font-bold text-lg block leading-tight">Fun in my</span>
+            <span class="font-fredoka text-amber-600 font-bold text-xl block leading-tight">free time! ⚽</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+        <!-- Header Banner matching "My Hobbies - Speaking Questions" Mindmap -->
+        <header class="flex flex-col items-center mb-6">
+            <div class="wooden-banner rounded-3xl px-8 sm:px-14 py-3 sm:py-3.5 text-center max-w-2xl w-full">
+                <span class="w-3.5 h-3.5 rounded-full bg-amber-900/60 absolute top-3 left-3"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-amber-900/60 absolute top-3 right-3"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-amber-900/60 absolute bottom-3 left-3"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-amber-900/60 absolute bottom-3 right-3"></span>
+
+                <div class="flex items-center justify-center gap-3">
+                    <span class="text-2xl sm:text-3xl">⭐</span>
+                    <span class="font-fredoka text-xl sm:text-3xl font-bold text-indigo-950 tracking-wide">Speaking Questions</span>
+                    <span class="text-2xl sm:text-3xl">⭐</span>
+                </div>
+            </div>
+
+            <div class="hobby-cloud rounded-full px-8 sm:px-12 py-2 -mt-3 z-10">
+                <h1 class="font-fredoka text-3xl sm:text-5xl font-bold tracking-wide">
+                    <span class="text-sky-600">My</span>
+                    <span class="text-rose-500">Hobbies</span>
+                </h1>
+            </div>
+        </header>
+
+        <!-- Control Bar: British English Voice, Speed Toggle & Stars -->
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl p-3 sm:p-4 shadow-lg border-4 border-amber-300 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <!-- UK Voice Badge -->
+            <div class="flex items-center gap-2.5 bg-sky-100 border-2 border-sky-300 px-3.5 py-2 rounded-2xl">
+                <span class="text-2xl" role="img" aria-label="UK Flag">🇬🇧</span>
+                <div>
+                    <div class="font-fredoka font-bold text-sky-900 text-sm sm:text-base leading-none">British English</div>
+                    <div id="voice-status-text" class="text-xs font-bold text-sky-600 mt-0.5">UK Voice Ready</div>
+                </div>
+            </div>
+
+            <!-- Speed Toggle Button -->
+            <button id="speed-toggle-btn" onclick="toggleSpeechSpeed()"
+                class="btn-bubbly flex items-center gap-2 bg-amber-400 hover:bg-amber-300 border-amber-600 text-amber-950 font-fredoka font-bold px-4 py-2 rounded-2xl text-sm sm:text-base cursor-pointer">
+                <span id="speed-icon" class="text-xl">🐇</span>
+                <span id="speed-label">Speed: Normal (0.95x)</span>
+            </button>
+
+            <!-- Star Score -->
+            <div class="flex items-center gap-2 bg-yellow-100 border-2 border-yellow-400 px-4 py-2 rounded-2xl">
+                <span class="text-2xl animate-pulse">⭐</span>
+                <span class="font-fredoka font-bold text-amber-800 text-base sm:text-lg">Stars: <span id="star-count" class="text-rose-600 text-xl">0</span></span>
+            </div>
+        </div>
+
+        <!-- 3 Game Mode Navigation Tabs -->
+        <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6" aria-label="Speaking Game Modes">
+            <button id="tab-learn" onclick="switchMode('learn')"
+                class="tab-btn btn-bubbly bg-rose-500 border-rose-700 text-white font-fredoka font-bold text-lg sm:text-xl py-3.5 px-4 rounded-3xl flex items-center justify-center gap-2.5 shadow-md cursor-pointer">
+                <span class="text-2xl">💬</span>
+                <span>1. Q&A Cards</span>
+            </button>
+
+            <button id="tab-chat" onclick="switchMode('chat')"
+                class="tab-btn btn-bubbly bg-white border-sky-300 text-sky-800 hover:bg-sky-50 font-fredoka font-bold text-lg sm:text-xl py-3.5 px-4 rounded-3xl flex items-center justify-center gap-2.5 shadow-md cursor-pointer">
+                <span class="text-2xl">🎭</span>
+                <span>2. Chat Challenge</span>
+            </button>
+
+            <button id="tab-builder" onclick="switchMode('builder')"
+                class="tab-btn btn-bubbly bg-white border-emerald-300 text-emerald-800 hover:bg-emerald-50 font-fredoka font-bold text-lg sm:text-xl py-3.5 px-4 rounded-3xl flex items-center justify-center gap-2.5 shadow-md cursor-pointer">
+                <span class="text-2xl">🧩</span>
+                <span>3. Sentence Builder</span>
+            </button>
+        </nav>
+
+        <!-- ==================== MODE 1: Q&A CARDS (ALL 6 QUESTIONS + BULLET IDEAS + FULL MODEL SENTENCES) ==================== -->
+        <section id="mode-learn" class="space-y-5">
+            <!-- Sub-bar -->
+            <div class="bg-white/90 rounded-3xl p-4 border-4 border-pink-200 shadow-md flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🔊</span>
+                    <p class="font-fredoka text-slate-700 text-base sm:text-lg font-semibold">
+                        Tap any speaker button to hear the Question, Bullet Ideas, or Full Model Answer in British English!
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="view-all-btn" onclick="setLearnView('all')"
+                        class="btn-bubbly bg-indigo-600 border-indigo-800 text-white font-fredoka font-bold px-4 py-1.5 rounded-2xl text-sm cursor-pointer">
+                        All 6 Q&As
+                    </button>
+                    <button id="view-focus-btn" onclick="setLearnView('focus')"
+                        class="btn-bubbly bg-slate-100 border-slate-300 text-slate-700 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-sm cursor-pointer">
+                        Focus Card
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid of All 6 Speaking Q&A Cards -->
+            <div id="learn-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Single Focus Card View -->
+            <div id="learn-focus" class="hidden flex flex-col items-center">
+                <div id="focus-card" class="bg-white rounded-[2.5rem] border-8 border-amber-300 shadow-2xl p-6 sm:p-8 max-w-3xl w-full space-y-5">
+                    <!-- Top Badge & Question -->
+                    <div class="flex items-start gap-4 bg-sky-50 border-4 border-sky-200 rounded-3xl p-4 sm:p-5">
+                        <div id="focus-num" class="w-12 h-12 shrink-0 rounded-full bg-pink-500 border-4 border-pink-700 font-fredoka font-bold text-2xl text-white flex items-center justify-center shadow">
+                            1
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Speaking Question</span>
+                            <h2 id="focus-question" class="font-fredoka text-2xl sm:text-3xl font-bold text-indigo-950 leading-snug mt-0.5">
+                                What is your hobby?
+                            </h2>
+                        </div>
+                        <button id="focus-q-speaker" onclick="speakFocusQuestion()"
+                            class="btn-bubbly shrink-0 bg-blue-500 hover:bg-blue-400 border-blue-700 text-white font-fredoka font-bold px-4 py-3 rounded-2xl flex items-center gap-1.5 shadow cursor-pointer">
+                            <span class="text-2xl">🔊</span>
+                            <span class="hidden sm:inline">Ask</span>
+                        </button>
+                    </div>
+
+                    <!-- Bullet Point Ideas -->
+                    <div class="bg-amber-50/90 border-4 border-amber-200 rounded-3xl p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-fredoka font-bold text-amber-800 text-lg flex items-center gap-2">
+                                <span>💡</span>
+                                <span>Answer Ideas (Bullet Points):</span>
+                            </span>
+                            <button onclick="speakFocusBullets()"
+                                class="btn-bubbly bg-amber-400 hover:bg-amber-300 border-amber-600 text-amber-950 font-fredoka font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1 cursor-pointer">
+                                <span>🔊</span>
+                                <span>Listen Ideas</span>
+                            </button>
+                        </div>
+                        <ul id="focus-bullets" class="space-y-1.5 pl-2 font-bold text-slate-700 text-lg sm:text-xl">
+                            <!-- Bullet items populated via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Full Model Sentence Answer -->
+                    <div class="bg-emerald-50 border-4 border-emerald-300 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="font-fredoka font-bold text-emerald-700 text-base flex items-center gap-1.5">
+                                <span>🌟</span>
+                                <span>Full Model Sentence:</span>
+                            </span>
+                            <p id="focus-model" class="font-fredoka text-xl sm:text-2xl font-bold text-emerald-950 mt-1">
+                                "My hobby is reading and drawing."
+                            </p>
+                        </div>
+                        <button id="focus-m-speaker" onclick="speakFocusModel()"
+                            class="btn-bubbly shrink-0 bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-fredoka font-bold px-5 py-3.5 rounded-2xl flex items-center gap-2 shadow cursor-pointer self-end sm:self-center">
+                            <span class="text-2xl">🔊</span>
+                            <span>Say Full Answer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Previous / Next Controls -->
+                <div class="flex items-center justify-center gap-4 mt-6">
+                    <button onclick="prevFocusCard()" class="btn-bubbly bg-white hover:bg-slate-50 border-slate-300 text-slate-800 font-fredoka font-bold text-lg px-6 py-3 rounded-2xl shadow cursor-pointer">
+                        ⬅️ Previous
+                    </button>
+                    <span id="focus-counter" class="font-fredoka font-bold text-lg text-slate-700 bg-white/90 px-5 py-2 rounded-2xl border-2 border-slate-200">
+                        1 / 6
+                    </span>
+                    <button onclick="nextFocusCard()" class="btn-bubbly bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-fredoka font-bold text-lg px-6 py-3 rounded-2xl shadow cursor-pointer">
+                        Next ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 2: CHAT CHALLENGE (ROLEPLAY Q&A QUIZ) ==================== -->
+        <section id="mode-chat" class="hidden">
+            <div class="bg-white/95 rounded-[2.5rem] border-8 border-sky-300 shadow-2xl p-5 sm:p-8 max-w-3xl mx-auto">
+                
+                <!-- Top Progress & Streak -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <span id="chat-progress-badge" class="bg-sky-100 text-sky-800 border-2 border-sky-300 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-base">
+                        Chat 1 of 6
+                    </span>
+                    <span id="chat-streak-badge" class="bg-amber-100 text-amber-800 border-2 border-amber-300 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-base">
+                        🔥 Streak: 0
+                    </span>
+                </div>
+
+                <!-- Active Chat Stage -->
+                <div id="chat-stage" class="space-y-6">
+                    <!-- Friend Asking Question Bubble -->
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <div id="chat-avatar" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full bg-amber-200 border-4 border-amber-400 flex items-center justify-center text-4xl sm:text-5xl shadow-md">
+                            👧
+                        </div>
+                        <div class="flex-1 bg-sky-50 border-4 border-sky-300 rounded-3xl rounded-tl-none p-4 sm:p-5 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-fredoka font-bold text-sky-700 text-sm uppercase tracking-wider">Friend Asks:</span>
+                                <div class="flex gap-2">
+                                    <button id="chat-q-speaker" onclick="replayChatQuestion(false)"
+                                        class="btn-bubbly bg-blue-500 hover:bg-blue-400 border-blue-700 text-white font-fredoka font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+                                        <span>🔊</span>
+                                        <span>Listen</span>
+                                    </button>
+                                    <button onclick="replayChatQuestion(true)"
+                                        class="btn-bubbly bg-amber-300 hover:bg-amber-200 border-amber-500 text-amber-950 font-fredoka font-bold px-2.5 py-1.5 rounded-xl text-sm cursor-pointer"
+                                        title="Slow Speed">
+                                        🐢
+                                    </button>
+                                </div>
+                            </div>
+                            <h2 id="chat-question-text" class="font-fredoka text-xl sm:text-2xl md:text-3xl font-bold text-indigo-950">
+                                What is your hobby?
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div id="chat-feedback" class="min-h-[2.25rem] flex items-center justify-center text-center">
+                        <span class="font-fredoka text-lg text-slate-500 font-semibold">Choose the best full sentence reply below! 👇</span>
+                    </div>
+
+                    <!-- 3 Reply Choice Cards -->
+                    <div id="chat-options" class="space-y-3.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Chat Round Complete -->
+                <div id="chat-complete" class="hidden text-center py-8 space-y-5">
+                    <div class="text-7xl">🥳🏆🎉</div>
+                    <h3 class="font-fredoka text-3xl sm:text-4xl font-bold text-blue-800">
+                        Hobby Speaking Star!
+                    </h3>
+                    <p id="chat-final-score" class="font-fredoka text-2xl text-emerald-600 font-bold">
+                        You answered 6 out of 6 questions!
+                    </p>
+                    <button onclick="startChatGame()"
+                        class="btn-bubbly bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-fredoka font-bold text-xl px-8 py-4 rounded-3xl shadow-lg cursor-pointer">
+                        Chat Again 🔄
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 3: SENTENCE BUILDER ==================== -->
+        <section id="mode-builder" class="hidden">
+            <div class="bg-white/95 rounded-[2.5rem] border-8 border-emerald-300 shadow-2xl p-5 sm:p-8 max-w-4xl mx-auto text-center">
+                
+                <!-- Top Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <span id="builder-progress-badge" class="bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-base">
+                        Sentence 1 of 6
+                    </span>
+                    <h2 class="font-fredoka text-2xl sm:text-3xl font-bold text-emerald-800">
+                        Build the Answer! 🧩
+                    </h2>
+                    <button onclick="startBuilderGame()"
+                        class="btn-bubbly bg-amber-400 hover:bg-amber-300 border-amber-600 text-amber-950 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-base cursor-pointer">
+                        New Set 🔄
+                    </button>
+                </div>
+
+                <!-- Active Sentence Builder Stage -->
+                <div id="builder-stage" class="space-y-5">
+                    <!-- Question & Bullet Hint Box -->
+                    <div class="bg-gradient-to-b from-sky-50 to-amber-50 border-4 border-sky-200 rounded-3xl p-4 sm:p-5 text-left max-w-2xl mx-auto">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Question:</span>
+                                <h3 id="builder-question" class="font-fredoka text-xl sm:text-2xl font-bold text-indigo-950">
+                                    What is your hobby?
+                                </h3>
+                            </div>
+                            <button id="builder-q-speaker" onclick="speakBuilderQuestion()"
+                                class="btn-bubbly shrink-0 bg-blue-500 hover:bg-blue-400 border-blue-700 text-white font-fredoka font-bold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1 cursor-pointer">
+                                <span>🔊</span>
+                                <span>Question</span>
+                            </button>
+                        </div>
+
+                        <!-- Bullet Idea Hint -->
+                        <div class="mt-3 pt-3 border-t-2 border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-sm sm:text-base font-bold text-amber-900">
+                                <span class="font-fredoka text-amber-700">💡 Idea Hint:</span>
+                                <span id="builder-bullet-hint">• Reading   • Drawing</span>
+                            </div>
+                            <button id="builder-model-speaker" onclick="speakBuilderModel()"
+                                class="btn-bubbly bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-fredoka font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+                                <span>🔊</span>
+                                <span>Hear Full Answer</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Built Sentence Tray -->
+                    <div class="max-w-2xl mx-auto">
+                        <div class="text-left font-fredoka font-bold text-slate-600 text-sm mb-1.5 pl-2">
+                            Tap words below in order to build the full sentence:
+                        </div>
+                        <div id="builder-tray" class="min-h-[4.75rem] bg-emerald-50/80 border-4 border-emerald-300 rounded-3xl p-3 flex flex-wrap items-center justify-center gap-2 shadow-inner">
+                            <!-- Selected word tiles appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Feedback Banner -->
+                    <div id="builder-feedback" class="min-h-[2rem] flex items-center justify-center font-fredoka font-bold text-lg sm:text-xl text-indigo-700">
+                        Tap the first word tile! ✨
+                    </div>
+
+                    <!-- Word Bank Pool -->
+                    <div id="builder-bank" class="bg-sky-100/75 border-4 border-dashed border-sky-300 rounded-3xl p-4 sm:p-5 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 min-h-[6rem]">
+                        <!-- Scrambled word tiles -->
+                    </div>
+
+                    <!-- Action Buttons: Hint Next Word & Clear -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        <button onclick="useBuilderHint()"
+                            class="btn-bubbly bg-purple-500 hover:bg-purple-400 border-purple-700 text-white font-fredoka font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2 shadow cursor-pointer">
+                            <span>✨</span>
+                            <span>Hint Next Word</span>
+                        </button>
+                        <button onclick="clearBuilderTray()"
+                            class="btn-bubbly bg-rose-100 hover:bg-rose-200 border-rose-300 text-rose-800 font-fredoka font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2 shadow cursor-pointer">
+                            <span>↩️</span>
+                            <span>Reset Words</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Builder Complete Screen -->
+                <div id="builder-complete" class="hidden text-center py-8 space-y-5">
+                    <div class="text-7xl">🧩🏆🎉</div>
+                    <h3 class="font-fredoka text-3xl sm:text-4xl font-bold text-emerald-700">
+                        Sentence Master! Awesome Job!
+                    </h3>
+                    <p class="font-fredoka text-xl text-slate-600 font-bold">
+                        You built all 6 full model answers! ⭐
+                    </p>
+                    <button onclick="startBuilderGame()"
+                        class="btn-bubbly bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-fredoka font-bold text-xl px-8 py-4 rounded-3xl shadow-lg cursor-pointer">
+                        Play Again 🔄
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. SPEAKING QUESTIONS DATA (6 Q&As FROM MINDMAP)
+        // Aligned with Vocabulary & Speaking Structures in the Poster
+        // ==========================================
+        const HOBBY_QA = [
+            {
+                id: 1,
+                avatar: "👧",
+                question: "What is your hobby?",
+                bullets: [
+                    "Reading",
+                    "Drawing"
+                ],
+                modelAnswer: "My hobby is reading and drawing."
+            },
+            {
+                id: 2,
+                avatar: "👦",
+                question: "What do you like doing in your free time?",
+                bullets: [
+                    "Playing football",
+                    "Swimming"
+                ],
+                modelAnswer: "I like playing football and swimming in my free time."
+            },
+            {
+                id: 3,
+                avatar: "👧",
+                question: "Who do you do your hobby with?",
+                bullets: [
+                    "With my friends",
+                    "With my family"
+                ],
+                modelAnswer: "I like playing badminton with my friends."
+            },
+            {
+                id: 4,
+                avatar: "👦",
+                question: "When do you usually do your hobby?",
+                bullets: [
+                    "In the afternoon",
+                    "On the weekend"
+                ],
+                modelAnswer: "I usually go cycling on the weekend."
+            },
+            {
+                id: 5,
+                avatar: "👧",
+                question: "Why do you like your hobby?",
+                bullets: [
+                    "Because it is fun",
+                    "Helps me relax"
+                ],
+                modelAnswer: "I love singing because it is fun and makes me happy."
+            },
+            {
+                id: 6,
+                avatar: "👦",
+                question: "What do you need for your hobby?",
+                bullets: [
+                    "A camera (for taking photos)",
+                    "A guitar (for playing the guitar)"
+                ],
+                modelAnswer: "I need a camera for taking photos."
+            }
+        ];
+
+        // ==========================================
+        // 2. BRITISH ENGLISH (en-GB) SPEECH ENGINE
+        // ==========================================
+        let britishVoice = null;
+        let isSlowMode = false;
+        let starScore = 0;
+
+        function loadBritishVoice() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('voice-status-text').textContent = "Audio Not Supported";
+                return;
+            }
+            const voices = window.speechSynthesis.getVoices();
+            britishVoice =
+                voices.find(v => v.lang === 'en-GB' && (v.name.includes('Google') || v.name.includes('Daniel') || v.name.includes('Serena') || v.name.includes('Kate') || v.name.includes('Libby') || v.name.includes('Sonia'))) ||
+                voices.find(v => v.lang === 'en-GB') ||
+                voices.find(v => v.lang.startsWith('en_GB')) ||
+                voices.find(v => v.lang.startsWith('en'));
+
+            const statusEl = document.getElementById('voice-status-text');
+            if (britishVoice) {
+                const isTrueUK = britishVoice.lang.includes('GB');
+                statusEl.textContent = isTrueUK ? `UK Accent (${britishVoice.name.split(' ')[0]})` : `English (${britishVoice.lang})`;
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadBritishVoice();
+            window.speechSynthesis.onvoiceschanged = loadBritishVoice;
+        }
+
+        function speakBritish(text, forceSlow = null, btnEl = null) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const cleanText = text.replace(/['"]/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'en-GB';
+            if (britishVoice) {
+                utterance.voice = britishVoice;
+            }
+
+            const useSlow = forceSlow !== null ? forceSlow : isSlowMode;
+            utterance.rate = useSlow ? 0.65 : 0.94;
+            utterance.pitch = 1.06;
+
+            if (btnEl) {
+                btnEl.classList.add('speaking-pulse');
+                utterance.onend = () => btnEl.classList.remove('speaking-pulse');
+                utterance.onerror = () => btnEl.classList.remove('speaking-pulse');
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleSpeechSpeed() {
+            isSlowMode = !isSlowMode;
+            const icon = document.getElementById('speed-icon');
+            const label = document.getElementById('speed-label');
+            const btn = document.getElementById('speed-toggle-btn');
+
+            if (isSlowMode) {
+                icon.textContent = "🐢";
+                label.textContent = "Speed: Slow (0.65x)";
+                btn.classList.replace('bg-amber-400', 'bg-teal-400');
+                btn.classList.replace('border-amber-600', 'border-teal-600');
+            } else {
+                icon.textContent = "🐇";
+                label.textContent = "Speed: Normal (0.95x)";
+                btn.classList.replace('bg-teal-400', 'bg-amber-400');
+                btn.classList.replace('border-teal-600', 'border-amber-600');
+            }
+        }
+
+        // ==========================================
+        // 3. SOUND EFFECTS & STARS
+        // ==========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type, duration, delay = 0) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                gain.gain.setValueAtTime(0.16, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playCorrectSound() {
+            playTone(523.25, 'sine', 0.16, 0);
+            playTone(659.25, 'sine', 0.16, 0.1);
+            playTone(783.99, 'sine', 0.32, 0.2);
+        }
+
+        function playWrongSound() {
+            playTone(250, 'triangle', 0.18, 0);
+            playTone(200, 'triangle', 0.26, 0.14);
+        }
+
+        function playWinFanfare() {
+            [523.25, 659.25, 783.99, 1046.50].forEach((n, i) => playTone(n, 'sine', 0.26, i * 0.12));
+        }
+
+        function addStars(amount) {
+            starScore += amount;
+            const el = document.getElementById('star-count');
+            el.textContent = starScore;
+            el.parentElement.classList.remove('animate-happy');
+            void el.parentElement.offsetWidth;
+            el.parentElement.classList.add('animate-happy');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // ==========================================
+        // 4. MODE NAVIGATION
+        // ==========================================
+        function switchMode(mode) {
+            ['learn', 'chat', 'builder'].forEach(m => {
+                document.getElementById(`mode-${m}`).classList.add('hidden');
+            });
+            document.getElementById(`mode-${mode}`).classList.remove('hidden');
+
+            const tabs = {
+                learn:   { active: 'bg-rose-500 border-rose-700 text-white',       inactive: 'bg-white border-rose-300 text-rose-800 hover:bg-rose-50' },
+                chat:    { active: 'bg-sky-500 border-sky-700 text-white',         inactive: 'bg-white border-sky-300 text-sky-800 hover:bg-sky-50' },
+                builder: { active: 'bg-emerald-500 border-emerald-700 text-white', inactive: 'bg-white border-emerald-300 text-emerald-800 hover:bg-emerald-50' }
+            };
+
+            Object.keys(tabs).forEach(key => {
+                const btn = document.getElementById(`tab-${key}`);
+                btn.className = `tab-btn btn-bubbly font-fredoka font-bold text-lg sm:text-xl py-3.5 px-4 rounded-3xl flex items-center justify-center gap-2.5 shadow-md cursor-pointer ${key === mode ? tabs[key].active : tabs[key].inactive}`;
+            });
+
+            if (mode === 'chat') startChatGame();
+            if (mode === 'builder') startBuilderGame();
+        }
+
+        // ==========================================
+        // 5. MODE 1: Q&A CARDS (ALL 6 + FOCUS VIEW)
+        // ==========================================
+        let focusIndex = 0;
+
+        function renderLearnGrid() {
+            const grid = document.getElementById('learn-grid');
+            grid.innerHTML = '';
+
+            HOBBY_QA.forEach((item, idx) => {
+                const bulletListHTML = item.bullets
+                    .map(b => `<li class="flex items-center gap-2"><span class="text-amber-500 font-black">•</span><span>${b}</span></li>`)
+                    .join('');
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-[2rem] border-4 border-sky-200 shadow-lg p-5 flex flex-col justify-between gap-4 hover:border-sky-400 transition-all";
+                card.innerHTML = `
+                    <!-- Question Header -->
+                    <div class="flex items-start justify-between gap-3 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3.5">
+                        <div class="flex items-start gap-3">
+                            <span class="w-9 h-9 shrink-0 rounded-full bg-pink-500 border-2 border-pink-700 font-fredoka font-bold text-white text-lg flex items-center justify-center shadow-sm">
+                                ${item.id}
+                            </span>
+                            <h3 class="font-fredoka text-lg sm:text-xl font-bold text-indigo-950 leading-snug">
+                                ${item.question}
+                            </h3>
+                        </div>
+                        <button type="button" onclick="speakItemQuestion(${idx}, this)"
+                            class="btn-bubbly shrink-0 bg-blue-500 hover:bg-blue-400 border-blue-700 text-white font-fredoka font-bold px-3 py-2 rounded-xl text-sm flex items-center gap-1 cursor-pointer"
+                            title="Listen to Question">
+                            <span>🔊</span>
+                            <span>Ask</span>
+                        </button>
+                    </div>
+
+                    <!-- Bullet Point Ideas -->
+                    <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-fredoka font-bold text-amber-800 text-sm uppercase tracking-wide">💡 Answer Ideas (Bullets):</span>
+                            <button type="button" onclick="speakItemBullets(${idx}, this)"
+                                class="btn-bubbly bg-amber-300 hover:bg-amber-200 border-amber-500 text-amber-950 font-fredoka font-bold px-2.5 py-1 rounded-lg text-xs flex items-center gap-1 cursor-pointer">
+                                <span>🔊</span>
+                                <span>Ideas</span>
+                            </button>
+                        </div>
+                        <ul class="space-y-1 font-bold text-slate-700 text-base pl-1">
+                            ${bulletListHTML}
+                        </ul>
+                    </div>
+
+                    <!-- Full Model Sentence Answer -->
+                    <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="font-fredoka font-bold text-emerald-700 text-xs uppercase tracking-wide block">🌟 Full Model Answer:</span>
+                            <p class="font-fredoka font-semibold text-emerald-950 text-base sm:text-lg leading-snug mt-0.5">
+                                "${item.modelAnswer}"
+                            </p>
+                        </div>
+                        <button type="button" onclick="speakItemModel(${idx}, this)"
+                            class="btn-bubbly shrink-0 bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-fredoka font-bold px-3.5 py-2.5 rounded-xl text-sm flex items-center gap-1 cursor-pointer"
+                            title="Listen to Full Sentence">
+                            <span>🔊</span>
+                            <span>Answer</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function speakItemQuestion(idx, btn) {
+            speakBritish(HOBBY_QA[idx].question, null, btn);
+        }
+
+        function speakItemBullets(idx, btn) {
+            const joined = HOBBY_QA[idx].bullets.join('. ');
+            speakBritish(joined, null, btn);
+        }
+
+        function speakItemModel(idx, btn) {
+            speakBritish(HOBBY_QA[idx].modelAnswer, null, btn);
+        }
+
+        function setLearnView(view) {
+            const gridEl = document.getElementById('learn-grid');
+            const focusEl = document.getElementById('learn-focus');
+            const allBtn = document.getElementById('view-all-btn');
+            const focusBtn = document.getElementById('view-focus-btn');
+
+            if (view === 'all') {
+                gridEl.classList.remove('hidden');
+                focusEl.classList.add('hidden');
+                allBtn.className = "btn-bubbly bg-indigo-600 border-indigo-800 text-white font-fredoka font-bold px-4 py-1.5 rounded-2xl text-sm cursor-pointer";
+                focusBtn.className = "btn-bubbly bg-slate-100 border-slate-300 text-slate-700 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-sm cursor-pointer";
+            } else {
+                gridEl.classList.add('hidden');
+                focusEl.classList.remove('hidden');
+                focusBtn.className = "btn-bubbly bg-indigo-600 border-indigo-800 text-white font-fredoka font-bold px-4 py-1.5 rounded-2xl text-sm cursor-pointer";
+                allBtn.className = "btn-bubbly bg-slate-100 border-slate-300 text-slate-700 font-fredoka font-bold px-4 py-1.5 rounded-2xl text-sm cursor-pointer";
+                updateFocusCard(true);
+            }
+        }
+
+        function updateFocusCard(autoSpeak = false) {
+            const item = HOBBY_QA[focusIndex];
+            document.getElementById('focus-num').textContent = item.id;
+            document.getElementById('focus-question').textContent = item.question;
+            document.getElementById('focus-bullets').innerHTML = item.bullets
+                .map(b => `<li class="flex items-center gap-2"><span class="text-amber-500 font-black">•</span><span>${b}</span></li>`)
+                .join('');
+            document.getElementById('focus-model').textContent = `"${item.modelAnswer}"`;
+            document.getElementById('focus-counter').textContent = `${focusIndex + 1} / ${HOBBY_QA.length}`;
+
+            const card = document.getElementById('focus-card');
+            card.classList.remove('animate-happy');
+            void card.offsetWidth;
+            card.classList.add('animate-happy');
+
+            if (autoSpeak) speakBritish(item.question);
+        }
+
+        function speakFocusQuestion() {
+            speakBritish(HOBBY_QA[focusIndex].question, null, document.getElementById('focus-q-speaker'));
+        }
+
+        function speakFocusBullets() {
+            speakBritish(HOBBY_QA[focusIndex].bullets.join('. '));
+        }
+
+        function speakFocusModel() {
+            speakBritish(HOBBY_QA[focusIndex].modelAnswer, null, document.getElementById('focus-m-speaker'));
+        }
+
+        function nextFocusCard() {
+            focusIndex = (focusIndex + 1) % HOBBY_QA.length;
+            updateFocusCard(true);
+        }
+
+        function prevFocusCard() {
+            focusIndex = (focusIndex - 1 + HOBBY_QA.length) % HOBBY_QA.length;
+            updateFocusCard(true);
+        }
+
+        // ==========================================
+        // 6. MODE 2: CHAT CHALLENGE (Q&A ROLEPLAY QUIZ)
+        // ==========================================
+        let chatQuestions = [];
+        let chatIndex = 0;
+        let chatScore = 0;
+        let chatStreak = 0;
+        let chatLocked = false;
+
+        function startChatGame() {
+            chatQuestions = shuffleArray(HOBBY_QA);
+            chatIndex = 0;
+            chatScore = 0;
+            chatStreak = 0;
+            chatLocked = false;
+
+            document.getElementById('chat-stage').classList.remove('hidden');
+            document.getElementById('chat-complete').classList.add('hidden');
+            loadChatTurn();
+        }
+
+        function loadChatTurn() {
+            chatLocked = false;
+            const current = chatQuestions[chatIndex];
+
+            document.getElementById('chat-progress-badge').textContent = `Chat ${chatIndex + 1} of ${chatQuestions.length}`;
+            document.getElementById('chat-streak-badge').textContent = `🔥 Streak: ${chatStreak}`;
+            document.getElementById('chat-avatar').textContent = current.avatar;
+            document.getElementById('chat-question-text').textContent = current.question;
+            document.getElementById('chat-feedback').innerHTML = `<span class="font-fredoka text-lg text-slate-500 font-semibold">Choose the matching reply below! 👇</span>`;
+
+            const distractors = shuffleArray(HOBBY_QA.filter(q => q.id !== current.id)).slice(0, 2);
+            const choices = shuffleArray([current, ...distractors]);
+
+            const optionsEl = document.getElementById('chat-options');
+            optionsEl.innerHTML = '';
+
+            choices.forEach(choice => {
+                const bulletSummary = choice.bullets.map(b => `• ${b}`).join('   ');
+                const btn = document.createElement('button');
+                btn.className = "btn-bubbly w-full bg-white hover:bg-emerald-50/70 border-4 border-sky-200 hover:border-emerald-400 rounded-3xl p-4 text-left shadow-md cursor-pointer transition-all flex items-center justify-between gap-3";
+                btn.onclick = () => handleChatChoice(choice, current, btn);
+                btn.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="text-xs sm:text-sm font-extrabold text-amber-700 bg-amber-100/80 inline-block px-2.5 py-0.5 rounded-lg">
+                            ${bulletSummary}
+                        </div>
+                        <div class="font-fredoka text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            "${choice.modelAnswer}"
+                        </div>
+                    </div>
+                    <span class="text-2xl shrink-0">💬</span>
+                `;
+                optionsEl.appendChild(btn);
+            });
+
+            setTimeout(() => {
+                speakBritish(current.question, null, document.getElementById('chat-q-speaker'));
+            }, 300);
+        }
+
+        function replayChatQuestion(slow) {
+            const current = chatQuestions[chatIndex];
+            speakBritish(current.question, slow, document.getElementById('chat-q-speaker'));
+        }
+
+        function handleChatChoice(selected, correct, btnEl) {
+            if (chatLocked) return;
+            const feedbackEl = document.getElementById('chat-feedback');
+
+            if (selected.id === correct.id) {
+                chatLocked = true;
+                chatScore++;
+                chatStreak++;
+                addStars(3);
+                playCorrectSound();
+
+                btnEl.className = "btn-bubbly w-full bg-emerald-100 border-4 border-emerald-500 rounded-3xl p-4 text-left shadow-lg flex items-center justify-between gap-3 animate-happy";
+                btnEl.querySelector('span:last-child').textContent = "✅";
+
+                feedbackEl.innerHTML = `<span class="font-fredoka text-xl sm:text-2xl text-emerald-600 font-bold">Awesome reply! (+3 ⭐) 🎉</span>`;
+                speakBritish(correct.modelAnswer);
+
+                setTimeout(() => {
+                    chatIndex++;
+                    if (chatIndex < chatQuestions.length) {
+                        loadChatTurn();
+                    } else {
+                        finishChatGame();
+                    }
+                }, 2500);
+            } else {
+                chatStreak = 0;
+                document.getElementById('chat-streak-badge').textContent = `🔥 Streak: 0`;
+                playWrongSound();
+
+                btnEl.className = "btn-bubbly w-full bg-rose-100 border-4 border-rose-400 rounded-3xl p-4 text-left opacity-75 flex items-center justify-between gap-3 animate-shake";
+                btnEl.querySelector('span:last-child').textContent = "❌";
+
+                feedbackEl.innerHTML = `<span class="font-fredoka text-lg sm:text-xl text-rose-600 font-bold">Not quite! Listen to the question again! 🎧</span>`;
+                setTimeout(() => speakBritish(correct.question), 450);
+            }
+        }
+
+        function finishChatGame() {
+            document.getElementById('chat-stage').classList.add('hidden');
+            document.getElementById('chat-complete').classList.remove('hidden');
+            document.getElementById('chat-final-score').textContent = `You answered ${chatScore} out of ${chatQuestions.length} questions!`;
+            playWinFanfare();
+            launchConfetti();
+        }
+
+        // ==========================================
+        // 7. MODE 3: SENTENCE BUILDER GAME
+        // ==========================================
+        let builderQuestions = [];
+        let builderIndex = 0;
+        let targetWords = [];
+        let bankTiles = [];
+        let placedTiles = [];
+        let builderLocked = false;
+
+        function startBuilderGame() {
+            builderQuestions = shuffleArray(HOBBY_QA);
+            builderIndex = 0;
+            builderLocked = false;
+
+            document.getElementById('builder-stage').classList.remove('hidden');
+            document.getElementById('builder-complete').classList.add('hidden');
+            loadBuilderQuestion();
+        }
+
+        function loadBuilderQuestion() {
+            builderLocked = false;
+            const current = builderQuestions[builderIndex];
+
+            document.getElementById('builder-progress-badge').textContent = `Sentence ${builderIndex + 1} of ${builderQuestions.length}`;
+            document.getElementById('builder-question').textContent = current.question;
+            document.getElementById('builder-bullet-hint').textContent = current.bullets.map(b => `• ${b}`).join('   ');
+            document.getElementById('builder-feedback').innerHTML = `<span>Tap the word tiles in order to build the full answer! ✨</span>`;
+
+            targetWords = current.modelAnswer.split(' ');
+            placedTiles = [];
+
+            const scrambled = shuffleArray(targetWords.map((w, idx) => ({ id: idx, word: w, used: false })));
+            bankTiles = scrambled;
+
+            renderBuilderTray();
+            renderBuilderBank();
+
+            setTimeout(() => {
+                speakBritish(current.question, null, document.getElementById('builder-q-speaker'));
+            }, 300);
+        }
+
+        function speakBuilderQuestion() {
+            speakBritish(builderQuestions[builderIndex].question, null, document.getElementById('builder-q-speaker'));
+        }
+
+        function speakBuilderModel() {
+            speakBritish(builderQuestions[builderIndex].modelAnswer, null, document.getElementById('builder-model-speaker'));
+        }
+
+        function renderBuilderTray() {
+            const trayEl = document.getElementById('builder-tray');
+            trayEl.innerHTML = '';
+
+            if (placedTiles.length === 0) {
+                trayEl.innerHTML = `<span class="font-fredoka text-emerald-600/60 font-semibold text-base">Your sentence will appear here...</span>`;
+                return;
+            }
+
+            placedTiles.forEach(tile => {
+                const chip = document.createElement('span');
+                chip.className = "bg-emerald-500 border-b-4 border-emerald-700 text-white font-fredoka font-bold text-base sm:text-lg px-3.5 py-1.5 rounded-2xl shadow animate-happy";
+                chip.textContent = tile.word;
+                trayEl.appendChild(chip);
+            });
+        }
+
+        function renderBuilderBank() {
+            const bankEl = document.getElementById('builder-bank');
+            bankEl.innerHTML = '';
+
+            bankTiles.forEach((tile, index) => {
+                const btn = document.createElement('button');
+                if (tile.used) {
+                    btn.className = "bg-slate-200/60 border-2 border-dashed border-slate-300 text-transparent font-fredoka font-bold text-base sm:text-lg px-3.5 py-2 rounded-2xl pointer-events-none";
+                    btn.textContent = tile.word;
+                } else {
+                    btn.className = "btn-bubbly bg-white hover:bg-amber-50 border-4 border-sky-300 text-indigo-950 font-fredoka font-bold text-base sm:text-lg px-4 py-2 rounded-2xl shadow cursor-pointer";
+                    btn.textContent = tile.word;
+                    btn.onclick = () => handleWordTileClick(index, btn);
+                }
+                bankEl.appendChild(btn);
+            });
+        }
+
+        function handleWordTileClick(bankIdx, btnEl) {
+            if (builderLocked) return;
+            const tile = bankTiles[bankIdx];
+            if (tile.used) return;
+
+            const expectedWord = targetWords[placedTiles.length];
+            const feedbackEl = document.getElementById('builder-feedback');
+
+            if (tile.word === expectedWord) {
+                playTone(540 + placedTiles.length * 30, 'sine', 0.14, 0);
+                tile.used = true;
+                placedTiles.push(tile);
+
+                renderBuilderTray();
+                renderBuilderBank();
+
+                if (placedTiles.length === targetWords.length) {
+                    builderLocked = true;
+                    addStars(4);
+                    playCorrectSound();
+                    const fullSentence = builderQuestions[builderIndex].modelAnswer;
+                    feedbackEl.innerHTML = `<span class="text-emerald-600 text-xl sm:text-2xl">🌟 Brilliant Sentence! (+4 ⭐)</span>`;
+                    setTimeout(() => speakBritish(fullSentence), 300);
+
+                    setTimeout(() => {
+                        builderIndex++;
+                        if (builderIndex < builderQuestions.length) {
+                            loadBuilderQuestion();
+                        } else {
+                            finishBuilderGame();
+                        }
+                    }, 2600);
+                } else {
+                    feedbackEl.innerHTML = `<span class="text-emerald-600">Great! Keep going... ✨</span>`;
+                }
+            } else {
+                playWrongSound();
+                btnEl.classList.remove('animate-shake');
+                void btnEl.offsetWidth;
+                btnEl.classList.add('animate-shake');
+                feedbackEl.innerHTML = `<span class="text-rose-600">Try another word! Tap "Hear Full Answer" if you need a clue 🔊</span>`;
+            }
+        }
+
+        function useBuilderHint() {
+            if (builderLocked) return;
+            const expectedWord = targetWords[placedTiles.length];
+            const bankIdx = bankTiles.findIndex(t => !t.used && t.word === expectedWord);
+            if (bankIdx !== -1) {
+                const btnEl = document.getElementById('builder-bank').children[bankIdx];
+                handleWordTileClick(bankIdx, btnEl);
+            }
+        }
+
+        function clearBuilderTray() {
+            if (builderLocked || placedTiles.length === 0) return;
+            placedTiles = [];
+            bankTiles.forEach(t => t.used = false);
+            renderBuilderTray();
+            renderBuilderBank();
+            document.getElementById('builder-feedback').innerHTML = `<span>Words reset! Start from the beginning ✨</span>`;
+        }
+
+        function finishBuilderGame() {
+            document.getElementById('builder-stage').classList.add('hidden');
+            document.getElementById('builder-complete').classList.remove('hidden');
+            playWinFanfare();
+            launchConfetti();
+        }
+
+        // ==========================================
+        // 8. CONFETTI CELEBRATION
+        // ==========================================
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#ff6b8b', '#ffd54f', '#4ade80', '#38bdf8', '#a78bfa', '#fb923c'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 7 + 4,
+                d: Math.random() * 4 + 2,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                tilt: Math.random() * 10 - 5
+            }));
+
+            let frame = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    ctx.beginPath();
+                    ctx.fillStyle = p.color;
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    p.y += p.d;
+                    p.x += Math.sin(frame * 0.05 + p.tilt) * 1.5;
+                });
+                frame++;
+                if (frame < 130) {
+                    requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            draw();
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            renderLearnGrid();
+        };
+    </script>
+</body>
+</html>
